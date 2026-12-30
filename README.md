@@ -133,5 +133,28 @@ docker exec -it fork-the-bill-service-postgres-1 psql -U postgres -d forkthebill
 
 ## Running Tests
 
+Unit tests:
+
 ```bash
 ./gradlew test
+```
+
+Integration tests (Docker must be running):
+
+```bash
+./gradlew integrationTest
+```
+
+These start the whole backend with a real, temporary PostgreSQL and a fake Gemini,
+then call it over HTTP. They are in the `integration` package under `src/test` and never use the app's own
+classes, so they describe what any backend for this app must do. That makes them
+the checklist for rewriting the backend, and its tests, in another language.
+
+Known bugs have their own tests, which describe the correct behaviour and fail
+until each bug is fixed:
+
+```bash
+./gradlew integrationKnownBugs
+```
+
+Once one passes, remove its `known-bug` tag by moving it to another test class.
